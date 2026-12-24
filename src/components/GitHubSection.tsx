@@ -3,8 +3,11 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, GitFork, Star } from "lucide-react";
 import { GitHubIcon } from "@/components/SocialIcons";
-import type { GitHubProfileData } from "@/lib/github";
+import type { GitHubProfileData, GitHubRepoSummary } from "@/lib/github";
+import { IS_STATIC_EXPORT } from "@/lib/paths";
 import { Reveal } from "@/components/Reveal";
+
+const EXCLUDED_REPOS = new Set(["pranavkharad", "delta-demo", "project2", "pranav-portfolio"]);
 
 export function GitHubSection({
   initialData,
@@ -15,6 +18,76 @@ export function GitHubSection({
 
   useEffect(() => {
     let active = true;
+    if (IS_STATIC_EXPORT) {
+      Promise.all([
+        fetch("https://api.github.com/users/pranavkharad").then((r) =>
+          r.ok ? r.json() : null
+        ),
+        fetch(
+          "https://api.github.com/users/pranavkharad/repos?per_page=100&sort=updated"
+        ).then((r) => (r.ok ? r.json() : null)),
+      ])
+        .then(([user, rawRepos]) => {
+          if (!active || !user || !Array.isArray(rawRepos)) return;
+          const repos: GitHubRepoSummary[] = rawRepos
+            .filter(
+              (r: { fork?: boolean; name: string }) =>
+                !r.fork && !EXCLUDED_REPOS.has(r.name)
+            )
+            .map(
+              (r: {
+                id: number;
+                name: string;
+                description: string | null;
+                html_url: string;
+                homepage: string | null;
+                language: string | null;
+                topics?: string[];
+                stargazers_count?: number;
+                forks_count?: number;
+                pushed_at?: string;
+              }) => ({
+                id: r.id,
+                name: r.name,
+                description: r.description,
+                htmlUrl: r.html_url,
+                homepage:
+                  r.homepage && r.homepage.trim().length > 0
+                    ? r.homepage
+                    : null,
+                language: r.language,
+                topics: Array.isArray(r.topics) ? r.topics : [],
+                stars: r.stargazers_count ?? 0,
+                forks: r.forks_count ?? 0,
+                updatedAt: (r.pushed_at || "").slice(0, 10),
+              })
+            )
+            .sort(
+              (a, b) =>
+                b.stars - a.stars || b.updatedAt.localeCompare(a.updatedAt)
+            );
+          if (repos.length === 0) return;
+          setData({
+            source: "live",
+            fetchedAt: new Date().toISOString().slice(0, 10),
+            username: user.login || "pranavkharad",
+            profileUrl: user.html_url || "https://github.com/pranavkharad",
+            name: user.name || "Pranav Kharad",
+            bio: user.bio ?? null,
+            publicRepos: user.public_repos ?? repos.length,
+            followers: user.followers ?? 0,
+            following: user.following ?? 0,
+            repos,
+          });
+        })
+        .catch(() => {
+          // Keep build-time / fallback data gracefully
+        });
+      return () => {
+        active = false;
+      };
+    }
+
     fetch("/api/github")
       .then((res) => (res.ok ? res.json() : null))
       .then((payload: GitHubProfileData | null) => {

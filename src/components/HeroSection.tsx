@@ -8,6 +8,7 @@ import { GitHubIcon, LinkedInIcon } from "@/components/SocialIcons";
 import { PROFILE } from "@/data/portfolio";
 import { Magnetic } from "@/components/Magnetic";
 import { PKLogo } from "@/components/PKLogo";
+import { withBasePath } from "@/lib/paths";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -106,7 +107,7 @@ export function HeroSection() {
 
             <Magnetic>
               <a
-                href="/Pranav_Kharad_Resume.pdf"
+                href={withBasePath("/Pranav_Kharad_Resume.pdf")}
                 download
                 className="inline-flex items-center gap-2 rounded-full border border-[#424245] bg-[#1D1D1F]/70 px-6 py-3 text-sm font-medium text-[#F5F5F7] transition-colors hover:border-[#A1A1A6] hover:bg-[#1D1D1F]"
               >

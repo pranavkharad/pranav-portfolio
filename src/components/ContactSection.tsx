@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/SocialIcons";
 import { PROFILE } from "@/data/portfolio";
+import { IS_STATIC_EXPORT } from "@/lib/paths";
 import { Reveal } from "@/components/Reveal";
 
 interface ContactResponse {
@@ -46,6 +47,41 @@ export function ContactSection() {
     setSubmitting(true);
     setResult(null);
 
+    if (IS_STATIC_EXPORT) {
+      const fieldErrors: Record<string, string> = {};
+      if (name.trim().length < 2) fieldErrors.name = "Please enter your name.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        fieldErrors.email = "Please enter a valid email address.";
+      }
+      if (subject.trim().length < 3) {
+        fieldErrors.subject = "Please add a short subject.";
+      }
+      if (message.trim().length < 10) {
+        fieldErrors.message = "Please write at least 10 characters.";
+      }
+      if (Object.keys(fieldErrors).length > 0) {
+        setResult({
+          ok: false,
+          error: "Please fix the highlighted fields.",
+          fieldErrors,
+        });
+        setSubmitting(false);
+        return;
+      }
+      const mailtoUrl =
+        `mailto:${PROFILE.contact.email}?subject=${encodeURIComponent(subject.trim())}` +
+        `&body=${encodeURIComponent(`From: ${name.trim()} <${email.trim()}>\n\n${message.trim()}`)}`;
+      setResult({
+        ok: false,
+        configured: false,
+        error:
+          "This portfolio is hosted statically on GitHub Pages, so no server email relay is attached. No message was sent automatically — click below to send your pre-filled message directly via your email app.",
+        mailtoUrl,
+      });
+      setSubmitting(false);
+      return;
+    }
+
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -61,10 +97,14 @@ export function ContactSection() {
         setMessage("");
       }
     } catch {
+      const mailtoUrl =
+        `mailto:${PROFILE.contact.email}?subject=${encodeURIComponent(subject.trim())}` +
+        `&body=${encodeURIComponent(`From: ${name.trim()} <${email.trim()}>\n\n${message.trim()}`)}`;
       setResult({
         ok: false,
         error:
-          "Network error while submitting the form. Please email Pranav directly.",
+          "Network error while submitting the form. Please use the direct email link below.",
+        mailtoUrl,
       });
     } finally {
       setSubmitting(false);

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Download, FileText, Mail } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { PROJECTS } from "@/data/projects";
+import { withBasePath } from "@/lib/paths";
 import { Reveal } from "@/components/Reveal";
 
 export function RecruiterOverviewSection() {
@@ -45,7 +46,7 @@ export function RecruiterOverviewSection() {
                   <span>View Resume</span>
                 </Link>
                 <a
-                  href="/Pranav_Kharad_Resume.pdf"
+                  href={withBasePath("/Pranav_Kharad_Resume.pdf")}
                   download
                   className="inline-flex items-center gap-2 rounded-full border border-[#424245] px-4 py-2.5 text-xs text-[#F5F5F7] transition-colors hover:border-[#A1A1A6]"
                 >

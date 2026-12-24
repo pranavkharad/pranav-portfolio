@@ -21,6 +21,7 @@ import {
 import { GitHubIcon, LinkedInIcon } from "@/components/SocialIcons";
 import { PROFILE } from "@/data/portfolio";
 import { PROJECTS } from "@/data/projects";
+import { withBasePath } from "@/lib/paths";
 
 interface CommandItem {
   id: string;
@@ -127,7 +128,7 @@ export function CommandPalette({
         icon: Download,
         onSelect: closeAnd(() => {
           const link = document.createElement("a");
-          link.href = "/Pranav_Kharad_Resume.pdf";
+          link.href = withBasePath("/Pranav_Kharad_Resume.pdf");
           link.download = "Pranav_Kharad_Resume.pdf";
           document.body.appendChild(link);
           link.click();

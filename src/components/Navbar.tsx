@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { Download, Menu, Search, X } from "lucide-react";
 import { PKLogo } from "@/components/PKLogo";
+import { withBasePath } from "@/lib/paths";
 import { useShell } from "@/components/GlobalShell";
 
 const SECTION_LINKS = [
@@ -211,7 +212,7 @@ export function Navbar() {
                   <span>Resume</span>
                 </Link>
                 <a
-                  href="/Pranav_Kharad_Resume.pdf"
+                  href={withBasePath("/Pranav_Kharad_Resume.pdf")}
                   download
                   className="inline-flex flex-1 items-center justify-center rounded-full border border-[#424245] px-4 py-2.5 text-sm text-[#F5F5F7]"
                 >

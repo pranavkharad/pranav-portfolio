@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { MessageSquare, Send, Sparkles, X } from "lucide-react";
-import { SUGGESTED_QUESTIONS } from "@/lib/knowledge";
+import { SUGGESTED_QUESTIONS, answerFromKnowledgeBase } from "@/lib/knowledge";
+import { IS_STATIC_EXPORT } from "@/lib/paths";
 
 interface ChatMessage {
   id: string;
@@ -74,6 +75,19 @@ export function AskPranavChat({
       setInput("");
       setLoading(true);
 
+      if (IS_STATIC_EXPORT) {
+        const reply = answerFromKnowledgeBase(trimmed);
+        window.setTimeout(() => {
+          setMode("knowledge-base");
+          setMessages((prev) => [
+            ...prev,
+            { id: `a-${Date.now()}`, role: "assistant", content: reply },
+          ]);
+          setLoading(false);
+        }, 220);
+        return;
+      }
+
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
@@ -86,6 +100,9 @@ export function AskPranavChat({
             })),
           }),
         });
+        if (!res.ok) {
+          throw new Error("API unavailable");
+        }
         const data = (await res.json()) as {
           reply?: string;
           mode?: "knowledge-base" | "live-llm";
@@ -100,17 +117,17 @@ export function AskPranavChat({
             content:
               data.reply ||
               data.error ||
-              "Sorry, I could not process that question right now.",
+              answerFromKnowledgeBase(trimmed),
           },
         ]);
       } catch {
+        setMode("knowledge-base");
         setMessages((prev) => [
           ...prev,
           {
-            id: `err-${Date.now()}`,
+            id: `a-${Date.now()}`,
             role: "assistant",
-            content:
-              "Network error reaching the chat endpoint. Please try again shortly.",
+            content: answerFromKnowledgeBase(trimmed),
           },
         ]);
       } finally {

@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/paths";
+
 export type ProjectCategory =
   | "AI / ML"
   | "NLP & LLM"
@@ -192,7 +194,7 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/pranavkharad/AttendAI",
     liveDemoUrl: "https://attendai-pranav-kharad.streamlit.app",
     screenshot: {
-      src: "/images/attendai-home.png",
+      src: withBasePath("/images/attendai-home.png"),
       alt: "AttendAI live deployment screenshot on Streamlit Community Cloud",
       caption: "Actual AttendAI deployment screenshot from github.com/pranavkharad/AttendAI",
     },

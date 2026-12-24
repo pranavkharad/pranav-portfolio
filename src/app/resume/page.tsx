@@ -4,6 +4,7 @@ import { ArrowLeft, Download, ExternalLink } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { PROJECTS } from "@/data/projects";
 import { SKILL_CATEGORIES } from "@/data/skills";
+import { withBasePath } from "@/lib/paths";
 import { PrintButton } from "@/components/PrintButton";
 
 export const metadata: Metadata = {
@@ -35,7 +36,7 @@ export default function ResumePage() {
           <div className="flex flex-wrap items-center gap-2.5">
             <PrintButton label="Print Resume" />
             <a
-              href="/Pranav_Kharad_Resume.pdf"
+              href={withBasePath("/Pranav_Kharad_Resume.pdf")}
               download
               className="inline-flex items-center gap-2 rounded-full bg-[#F5F5F7] px-5 py-2 text-xs font-medium text-black hover:opacity-88"
             >

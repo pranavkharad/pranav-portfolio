@@ -153,7 +153,7 @@ interface RawGitHubRepo {
   fork: boolean;
 }
 
-const EXCLUDED_REPOS = new Set(["pranavkharad", "delta-demo", "project2"]);
+const EXCLUDED_REPOS = new Set(["pranavkharad", "delta-demo", "project2", "pranav-portfolio"]);
 
 export async function fetchGitHubProfile(): Promise<GitHubProfileData> {
   const headers: Record<string, string> = {

@@ -14,6 +14,7 @@ import { PROFILE } from "@/data/portfolio";
 import { PROJECTS } from "@/data/projects";
 import { SKILL_CATEGORIES } from "@/data/skills";
 import { LinkedInIcon } from "@/components/SocialIcons";
+import { withBasePath } from "@/lib/paths";
 import { PrintButton } from "@/components/PrintButton";
 
 export const metadata: Metadata = {
@@ -48,7 +49,7 @@ export default function RecruiterPage() {
               <span>Online Resume</span>
             </Link>
             <a
-              href="/Pranav_Kharad_Resume.pdf"
+              href={withBasePath("/Pranav_Kharad_Resume.pdf")}
               download
               className="inline-flex items-center gap-2 rounded-full bg-[#F5F5F7] px-4 py-2 text-xs font-medium text-black hover:opacity-88"
             >
