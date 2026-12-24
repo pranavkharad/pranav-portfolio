@@ -1,26 +1,199 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-obsidian: #000000;
+  --color-space: #1d1d1f;
+  --color-titanium: #424245;
+  --color-silver: #a1a1a6;
+  --color-pure: #f5f5f7;
+  --font-sans: var(--font-geist-sans), var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #000000;
+  --surface-space: #1d1d1f;
+  --surface-elevated: #111113;
+  --border-titanium: #424245;
+  --border-subtle: rgba(161, 161, 166, 0.16);
+  --text-silver: #a1a1a6;
+  --text-pure: #f5f5f7;
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-pure);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-obsidian);
+  color: var(--text-pure);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(245, 245, 247, 0.2);
+  color: #f5f5f7;
+}
+
+/* Native accessible modal dialog scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(12px);
+}
+
+/* Subtle top-layer entrance when supported */
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: pk-dialog-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes pk-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Refined dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2c2c2e;
+  border-radius: 9999px;
+  border: 2px solid #000000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #424245;
+}
+
+/* Visible accessible focus ring */
+:focus-visible {
+  outline: 2px solid #f5f5f7;
+  outline-offset: 2px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  background: #f5f5f7;
+  color: #000000;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: top 160ms ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Subtle monochrome surface spotlight */
+.titanium-card {
+  background: linear-gradient(180deg, rgba(29, 29, 31, 0.82) 0%, rgba(15, 15, 17, 0.94) 100%);
+  border: 1px solid rgba(161, 161, 166, 0.16);
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.titanium-hairline {
+  border-color: rgba(161, 161, 166, 0.16);
+}
+
+/* Ambient lighting for hero (subtle monochrome titanium glow, zero neon) */
+.hero-ambient {
+  background:
+    radial-gradient(ellipse 60% 42% at 50% 0%, rgba(245, 245, 247, 0.09) 0%, rgba(161, 161, 166, 0.025) 45%, rgba(0, 0, 0, 0) 75%);
+}
+
+/* Print-friendly resume and recruiter profile */
+@media print {
+  @page {
+    margin: 0.55in;
+    size: auto;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0a0a0a !important;
+    color-scheme: light !important;
+  }
+
+  header,
+  footer,
+  .no-print,
+  .skip-link,
+  [data-custom-cursor] {
+    display: none !important;
+  }
+
+  .print-sheet {
+    background: #ffffff !important;
+    color: #0a0a0a !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .print-sheet * {
+    color: #111111 !important;
+    border-color: #d4d4d8 !important;
+    background: transparent !important;
+  }
+
+  .print-sheet .print-muted {
+    color: #52525b !important;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+}
+
+/* Desktop custom cursor helper class */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"] {
+    cursor: none;
+  }
 }

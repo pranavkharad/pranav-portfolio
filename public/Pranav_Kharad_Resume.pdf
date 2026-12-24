@@ -1,0 +1,83 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 4916 >>
+stream
+0 0 0 RG
+0 0 0 rg
+BT /F2 18 Tf 50 755 Td (PRANAV SOPAN KHARAD) Tj ET
+BT /F1 10 Tf 50 738 Td (AI/ML Developer  |  Python Developer  |  Data Science  |  Software Engineer) Tj ET
+BT /F1 8.5 Tf 50 723 Td (Pune, India  |  kharadpranav@gmail.com  |  github.com/pranavkharad  |  linkedin.com/in/pranav-kharad) Tj ET
+0.6 w 50 713 m 562 713 l S
+BT /F2 10.5 Tf 50 695 Td (SUMMARY) Tj ET
+BT /F1 9 Tf 50 681 Td (Final-year B.Tech Computer Science and Engineering student at MIT ADT University, Pune.) Tj ET
+BT /F1 9 Tf 50 669 Td (Focused on building and deploying end-to-end AI/ML, NLP, computer vision, and full-stack Python) Tj ET
+BT /F1 9 Tf 50 657 Td (applications with FastAPI, Streamlit, PyTorch, Supabase, Docker, and cloud platforms.) Tj ET
+BT /F2 10.5 Tf 50 635 Td (EDUCATION) Tj ET
+BT /F2 9.5 Tf 50 621 Td (B.Tech in Computer Science and Engineering \(Final Year\)) Tj ET
+BT /F1 9 Tf 50 609 Td (MIT ADT University, Pune, India  |  [Add exact start - graduation year & optional CGPA]) Tj ET
+BT /F2 10.5 Tf 50 587 Td (TECHNICAL SKILLS) Tj ET
+BT /F1 9 Tf 50 573 Td (Languages: Python, SQL, Java, HTML5, CSS3) Tj ET
+BT /F1 9 Tf 50 561 Td (AI/ML & NLP: PyTorch, scikit-learn, MediaPipe, OpenCV, spaCy, Sentence Transformers, dlib, Resemblyzer) Tj ET
+BT /F1 9 Tf 50 549 Td (Generative AI: Groq LLM API, LangChain, Agentic AI Workflows, Prompt Engineering, gTTS) Tj ET
+BT /F1 9 Tf 50 537 Td (Frameworks: FastAPI, Streamlit, Flask, Gunicorn, streamlit-webrtc, Jinja2, WeasyPrint, bcrypt, segno) Tj ET
+BT /F1 9 Tf 50 525 Td (Databases & Cloud: Supabase, PostgreSQL, SQLite, Docker, Railway, Streamlit Cloud, Git, GitHub) Tj ET
+BT /F1 9 Tf 50 513 Td (Data Analytics: Tableau, Pandas, NumPy, PyArrow, Plotly) Tj ET
+BT /F2 10.5 Tf 50 491 Td (FEATURED PROJECTS \(VERIFIED REPOSITORIES & DEPLOYMENTS\)) Tj ET
+BT /F2 9.5 Tf 50 476 Td (AI Resume ATS Scorer  |  Python, FastAPI, Streamlit, spaCy, Sentence Transformers, Supabase, Docker) Tj ET
+BT /F1 8.5 Tf 50 464 Td (- Full-stack ATS analyzer & JD matcher with 5-dimension scoring and 60/40 keyword-semantic match.) Tj ET
+BT /F1 8.5 Tf 50 453 Td (- Added skill validation, Supabase Auth/OAuth, JWT verification, and WeasyPrint PDF reports on Railway.) Tj ET
+BT /F1 8.5 Tf 50 442 Td (  github.com/pranavkharad/ai-resume-ats  |  frontend-production-be2a2395.up.railway.app) Tj ET
+BT /F2 9.5 Tf 50 424 Td (AttendAI  |  Python, Streamlit, dlib, SVM, librosa, Resemblyzer, Supabase, PostgreSQL, segno) Tj ET
+BT /F1 8.5 Tf 50 412 Td (- Biometric attendance system combining 128-D face recognition and speaker verification with QR enrollment.) Tj ET
+BT /F1 8.5 Tf 50 401 Td (- Built separate Teacher and Student portals with bcrypt auth and RLS-aware Supabase secret guards.) Tj ET
+BT /F1 8.5 Tf 50 390 Td (  github.com/pranavkharad/AttendAI  |  attendai-pranav-kharad.streamlit.app) Tj ET
+BT /F2 9.5 Tf 50 372 Td (AI Gym Coach  |  Python, Streamlit, MediaPipe, OpenCV, streamlit-webrtc, Groq LLM, gTTS, SQLite) Tj ET
+BT /F1 8.5 Tf 50 360 Td (- Real-time webcam trainer tracking joint angles and reps across 5 exercises with Groq voice coaching.) Tj ET
+BT /F1 8.5 Tf 50 349 Td (- Implemented automatic Groq model fallback, single-play audio state, SQLite history, and CSV export.) Tj ET
+BT /F1 8.5 Tf 50 338 Td (  github.com/pranavkharad/ai-gym-coach  |  ai-gym-coach-pranavkharad.streamlit.app) Tj ET
+BT /F2 9.5 Tf 50 320 Td (AI Neural Style Transfer \(AdaIN\)  |  Python, PyTorch, VGG-19, Flask, Gunicorn, Docker, Railway) Tj ET
+BT /F1 8.5 Tf 50 308 Td (- Arbitrary style transfer web app with adjustable alpha blend \(0-1\) and CUDA/CPU auto-fallback.) Tj ET
+BT /F1 8.5 Tf 50 297 Td (- Hardened with 16 MB upload cap, filename sanitization, /health endpoint, and non-root CPU Docker image.) Tj ET
+BT /F1 8.5 Tf 50 286 Td (  github.com/pranavkharad/ai-nst-project  |  ai-nst-web-production.up.railway.app) Tj ET
+BT /F2 9.5 Tf 50 268 Td (Additional Projects) Tj ET
+BT /F1 8.5 Tf 50 256 Td (- Weather Planning Agent \(Local\): LangChain + Groq tool-calling agent with Open-Meteo 3x retry logic.) Tj ET
+BT /F1 8.5 Tf 50 245 Td (- MediFlow AI Pro: Multi-agent hospital operations repo \(github.com/pranavkharad/MediFlow-AI-Pro\).) Tj ET
+BT /F1 8.5 Tf 50 234 Td (- SRMS & Bank Management System: Java OOP & web applications on GitHub.) Tj ET
+BT /F2 10.5 Tf 50 211 Td (CERTIFICATIONS & ACHIEVEMENTS) Tj ET
+BT /F1 9 Tf 50 197 Td (- WePitch 1.0 - First Runner-Up  [Add organizer and event date]) Tj ET
+BT /F1 9 Tf 50 185 Td (- Fundamentals of Visualization with Tableau - UC Davis via Coursera \(Sep 26, 2025\)) Tj ET
+BT /F1 8.5 Tf 50 174 Td (  Verify ID: 6BUB8PQ6BPN0  |  https://coursera.org/verify/6BUB8PQ6BPN0) Tj ET
+BT /F2 10.5 Tf 50 151 Td (NOTE) Tj ET
+BT /F1 8.5 Tf 50 138 Td (Auto-generated from verified portfolio data only \(no fabricated internships, GPAs, or metrics\).) Tj ET
+BT /F1 8.5 Tf 50 127 Td (Replace public/Pranav_Kharad_Resume.pdf with your final signed PDF anytime.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+5364
+%%EOF
