@@ -96,6 +96,32 @@ export const PROFILE = {
       note: "Replace organizer/date details with official certificate metadata.",
     },
     {
+      id: "coursera-powerbi-microsoft",
+      type: "Certification" as const,
+      title: "Data Modeling in Power BI",
+      issuer: "Microsoft · Coursera",
+      date: "April 2026",
+      credentialId: "R44T6BIS1GAC",
+      verifyUrl: "https://www.coursera.org/account/accomplishments/records/R44T6BIS1GAC",
+      description:
+        "Completed Microsoft's Coursera course on Power BI data modeling, relational schema design, and analytics-ready semantic models.",
+      verified: true,
+      note: "Verified from public LinkedIn Licenses & Certifications.",
+    },
+    {
+      id: "coursera-deeplearning-illinoistech",
+      type: "Certification" as const,
+      title: "Deep Learning",
+      issuer: "Illinois Tech · Coursera",
+      date: "April 2026",
+      credentialId: "U70CY6MV8BCP",
+      verifyUrl: "https://www.coursera.org/account/accomplishments/verify/U70CY6MV8BCP",
+      description:
+        "Completed Illinois Tech's Coursera course covering deep learning foundations and neural network architectures.",
+      verified: true,
+      note: "Verified from public LinkedIn Licenses & Certifications.",
+    },
+    {
       id: "coursera-tableau-ucdavis",
       type: "Certification" as const,
       title: "Fundamentals of Visualization with Tableau",
